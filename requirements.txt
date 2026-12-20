@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+sentence-transformers
+numpy
+pymorphy3
+rank_bm25
+jinja2
