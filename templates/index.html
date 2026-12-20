@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ bot_name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🧠 {{ bot_name }}</h1>
+      <p>Обучаемый ИИ-ассистент с глубоким мышлением и умным поиском</p>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="msg bot">
+        Привет! Я <b>{{ bot_name }}</b> 🧠<br>
+        Задай вопрос или научи меня: нажми <b>«📚 База знаний»</b> → <b>«+ Добавить»</b>.
+      </div>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="input" placeholder="Спроси о чём угодно..." autofocus>
+      <button id="send">Отправить</button>
+    </div>
+
+    <div class="toolbar">
+      <label class="toggle">
+        <input type="checkbox" id="deep" checked>
+        🧠 Глубокое мышление
+      </label>
+      <button class="secondary" onclick="openModal('kbModal')">📚 База знаний</button>
+      <button class="secondary" onclick="clearChat()">🗑️ Очистить чат</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="modal" id="kbModal">
+    <div class="modal-content">
+      <h3>📚 База знаний</h3>
+      <div id="kbList">Загрузка...</div>
+      <hr>
+      <h3>➕ Добавить запись</h3>
+      <input type="text" id="newQ" placeholder="Вопрос">
+      <textarea id="newA" placeholder="Ответ"></textarea>
+      <button onclick="addEntry()">Сохранить</button>
+      <button class="secondary" onclick="closeModal('kbModal')">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
